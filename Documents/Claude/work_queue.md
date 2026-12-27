@@ -1,5 +1,5 @@
 # Work queue: LoadRawDataToMATLAB   (updated 2026-12-27)
-Next IDs: Q004 · S001 · W011 · D003 · T001 · B001 · L001 · R001
+Next IDs: Q004 · S001 · W012 · D003 · T001 · B001 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -124,5 +124,6 @@ Next IDs: Q004 · S001 · W011 · D003 · T001 · B001 · L001 · R001
 - **W008**: the demo installs PathClassLibrary, GetUserInputPath, PlotRoad, GeomClassLibrary and GPSClass (lines 86-104); `dependencies.json` lists DebugTools, GeometryClass and PlotRoad. A search found no call to the first two or to GPSClass by function name.
 
 ## Finished (newest first)
+- 2026-12-27 W011: header dates, first authors and git hashes of all 90 .m files sent to DataCleanClassLibrary, as an addition to W009 (REQ_LoadRawDataToMATLAB_W011; asked for by the Kit's session).
 - 2026-12-27 W009: the list of all functions sent to DataCleanClassLibrary for Sean's comparison (REQ_LoadRawDataToMATLAB_W009; read from `main`, commit 67da2a9).
 - 2026-12-27 Project set up from Claude_BrennanStarterKit (core, matlab).

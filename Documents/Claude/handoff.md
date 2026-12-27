@@ -1,5 +1,5 @@
 # Handoff — 2026-12-27 05:12 ET
-Was doing: setup of this repo (skill bc-setup, broadcast BC012); done: `CLAUDE.md` and the records are filled in, the function list (W009) is sent.
+Was doing: setup of this repo (skill bc-setup, broadcast BC012); done: `CLAUDE.md` and the records are filled in, the function list (W009) and its added columns (W011) are sent.
 Files touched (uncommitted): none; the setup commit is on branch `claude/2026-12-27-kit-add` (see git log)
 Running now: nothing
 Next step: write the receipt for REQ_DebugTools_W055 (W007, skill change-requests). Then wait: no code change until Sean lifts the hold (D002).
