@@ -1,5 +1,5 @@
 # Work queue: LoadRawDataToMATLAB   (updated 2026-12-27)
-Next IDs: Q004 · S001 · W012 · D003 · T001 · B001 · L001 · R001
+Next IDs: Q004 · S001 · W014 · D003 · T001 · B001 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -54,6 +54,7 @@ Next IDs: Q004 · S001 · W012 · D003 · T001 · B001 · L001 · R001
 - **As of:** 2026-12-27 05:12
 - **W-items:**
   - W001 (Claude, waiting): the demo runs to its end without `LargeData/` or drive F:. Details in the item notes. Resumes when: the hold is lifted
+  - W012 (Claude, waiting): the main loader loads or skips every sensor instead of stopping on purpose at untested ones; details in the item notes. Resumes when: the hold is lifted
   - W004 (Claude, waiting): the tests write to no tracked file and say clearly when `LargeData/` is missing. Resumes when: the hold is lifted
   - W002 (Claude, waiting): `fcn_LoadRawDataToMATLAB_saveRawDataMatFiles` works with only its two required inputs. Resumes when: the hold is lifted
   - W007 (Claude, waiting): the two folder loaders no longer call the DebugTools function that will stop working (request REQ_DebugTools_W055); next: write the receipt, in the next session. The fix resumes when: the hold is lifted
@@ -117,13 +118,15 @@ Next IDs: Q004 · S001 · W012 · D003 · T001 · B001 · L001 · R001
   1. `LargeData/` needed: script_test_fcn_LoadRawDataToMATLAB_loadMappingVanDataFromFile.m:102-107 and ..._loadRawDataFromDirectories.m:208-214.
   2. Tracked files overwritten: listed in `CLAUDE.md`, Gotchas.
   3. The saveRawDataMatFiles test takes its target folders from a MAT file, so it may write outside this copy (lines 79-94). Small test: read the `folder` field stored in that file.
-  4. No test for `..._loadRawDataFromFile_LiDARs` nor for any of the 16 loaders in `Functions/UNTESTED/`, 9 of which the main loader calls.
+  4. No test for `..._loadRawDataFromFile_LiDARs` nor for any of the 16 loaders in `Functions/UNTESTED/`. (Corrected 2026-12-27: the main loader names 9 of them but stops before each call, W012.)
   5. The last full run in the tracked log (committed 2025-11-28) shows 19 test scripts and one error: a missing example file, which has the same name as one now in `Data/`.
+- **W012**: `fcn_LoadRawDataToMATLAB_loadMappingVanDataFromFile.m:417-593` has `error('Need to add test case')` or `error('Need to test')` before the calls for SICK, Hemisphere, Novatel, Garmin, ADIS, Transform, Velodyne, Ouster IMU and most SparkFun messages. They came with commit 4fb59b4 (2025-11-24); release v2025_09_23b has none. Small test: load a small folder with one ADIS file, expecting that error.
 - **W005**: README.md names `script_demo_Laps`, 9 `fcn_Laps_...` functions and pictures that are not in this repo; it links to PathClassLibrary as the main dependency, which the code does not call by name.
 - **W007**: `Functions/fcn_LoadRawDataToMATLAB_loadMatDataFromDirectories.m:232` and `..._loadRawDataFromDirectories.m:238`. The request also says that copies of script_test_all_functions.m call two more functions that will stop.
 - **W008**: the demo installs PathClassLibrary, GetUserInputPath, PlotRoad, GeomClassLibrary and GPSClass (lines 86-104); `dependencies.json` lists DebugTools, GeometryClass and PlotRoad. A search found no call to the first two or to GPSClass by function name.
 
 ## Finished (newest first)
+- 2026-12-27 W013: answered REQ_DataCleanClassLibrary_W011 (first-commit hashes, meaning of ROS_Time, Ouster), with a correction to W009.
 - 2026-12-27 W011: header dates, first authors and git hashes of all 90 .m files sent to DataCleanClassLibrary, as an addition to W009 (REQ_LoadRawDataToMATLAB_W011; asked for by the Kit's session).
 - 2026-12-27 W009: the list of all functions sent to DataCleanClassLibrary for Sean's comparison (REQ_LoadRawDataToMATLAB_W009; read from `main`, commit 67da2a9).
 - 2026-12-27 Project set up from Claude_BrennanStarterKit (core, matlab).

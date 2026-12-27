@@ -32,7 +32,7 @@ State: in this copy the demo stops at its first data case, since its data in `La
 
 ## Layout (only what differs from the profile's standard)
 - `Functions/`: the 20 current functions and 19 test scripts (from the file list).
-- `Functions/UNTESTED/`: 16 loaders for single sensors, without test scripts. Not dead code: the main loader calls 9 of them (from Functions/fcn_LoadRawDataToMATLAB_loadMappingVanDataFromFile.m:425-592).
+- `Functions/UNTESTED/`: 16 loaders for single sensors, without test scripts. The main loader names 9 of them, but an `error('Need to ...')` line stops it before each call, so none is reached (from Functions/fcn_LoadRawDataToMATLAB_loadMappingVanDataFromFile.m:417-593; W012).
 - `Functions/DEPRECATED/`: 32 old files, 29 of them functions still named `fcn_DataClean_...`; nothing outside this folder calls them (from a search of all .m files).
 - `Data/<date>/<bag name>/`: one MAT file per bag, made by the demo; `Data/TestLoadData/`: small CSV files for the tests (from the file list and script_demo_LoadRawDataToMATLAB.m:437-446).
 - `Documents/LapsLibrary.pptx` and `Releases/BreakDataIntoLaps_*.zip`: left over from the Laps repo this one was copied from (from their names and git history; not opened).
@@ -46,7 +46,7 @@ State: in this copy the demo stops at its first data case, since its data in `La
 ## Conventions for this repo
 - GPS: latitude and longitude in degrees, altitude in m, position in ENU (east, north, up) in m, velocity in m/s, ground speed in km/h, roll, pitch and yaw in degrees, "ISO coordinates" (from Functions/fcn_LoadRawDataToMATLAB_initializeDataByType.m:208-242).
 - IMU accelerations, turn rates and magnetic field: UNCONFIRMED, the code states no units (Functions/fcn_LoadRawDataToMATLAB_initializeDataByType.m:265-285); waiting on Sean (Q001).
-- Each time is kept three ways: `GPS_Time`, `Trigger_Time`, `ROS_Time`; `centiSeconds` is the sample period in 0.01 s (from the same file:176-179).
+- Each time is kept three ways: `GPS_Time`, `Trigger_Time`, `ROS_Time`; `centiSeconds` is the sample period in 0.01 s (from the same file:176-179). `ROS_Time` is when the data arrived in the bag (line 204); DataCleanClassLibrary's main gives it another meaning and adds `Bag_Time`, which does not exist here (from REQ_DataCleanClassLibrary_W011).
 - Input checks and debug printing are switched by the environment variables `MATLABFLAG_LOADRAWDATATOMATLAB_FLAG_CHECK_INPUTS` and `..._FLAG_DO_DEBUG`; a last input of -1 means fastest mode (from script_demo_LoadRawDataToMATLAB.m:134-137 and Functions/fcn_LoadRawDataToMATLAB_determineDataType.m:79-98).
 
 ## Related repos
@@ -68,5 +68,6 @@ Read, not run (setup, 2026-12-27):
 - Tests overwrite tracked example data: Functions/script_test_fcn_LoadRawDataToMATLAB_loadMappingVanDataFromFile.m:113, ..._loadRawDataFromDirectories.m:222, ..._saveRawDataMatFiles.m:94, 129, 144, and images in ..._plotRawDataPositions.m:80-84, 106-110, 135-139.
 - The saveRawDataMatFiles test writes to the folders stored inside a MAT file (lines 79-94), so probably to the path of the computer that made it, not to this copy.
 - The test runner appends to the tracked log `script_test_fcn_LoadRawDataToMATLAB_all_stdout.txt` (Functions/script_test_all_functions.m:52-53).
+- The main loader stops with an error on a bag folder that holds, for example, ADIS IMU, Hemisphere or SparkFun PVT files; since release v2025_11_24 it loads only encoder, trigger, their diagnostics and SparkFun GGA files (W012).
 - README.md describes the Laps library, not this repo; its demo name `script_demo_Laps` does not exist here (W005).
 - `fcn_DebugTools_listDirectoryContents` stops working in a coming DebugTools release; both folder loaders call it (W007).
